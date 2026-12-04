@@ -44,6 +44,10 @@ class Blockchain:
     # Creer une nouvelle transaction entre deux comptes
     def create_transaction(self, sender_account, receiver_account, amount):
 
+        # Verifier que l'expediteur existe avant de chercher son nonce
+        if sender_account.public_key not in self.accounts:
+            raise ValueError("expediteur ou receveur inconnu")
+
         # Recuperer le prochain nonce grace a la fonction calculate_next_nonce
         nonce = self.calculate_next_nonce(sender_account.public_key)
 
@@ -71,6 +75,9 @@ class Blockchain:
     def verify_add_transaction(self, transaction):
 
         # Verification de la validite des elements de la transaction
+        if type(transaction.amount) is not int:
+            raise ValueError("le montant doit etre un entier")
+
         if transaction.amount <= 0:
             raise ValueError("le montant de la transaction devrait etre positif")
 
@@ -191,7 +198,7 @@ class Blockchain:
                 or len(genesis.transactions) != 0
                 or genesis.difficulty != self.difficulty
                 or not genesis.is_valid()):
-            return False
+            return False 
 
         # verifier chaque bloc
         for i in range(1,len(self.chain)):
