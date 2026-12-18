@@ -138,21 +138,8 @@ class Blockchain:
         return balance
 
 
-    # Calculer le nouveau solde et le nonce des comptes apres l'ajout d'un bloc
-    def update_accounts(self, selected_transactions):
 
-        for x in selected_transactions:
-            sender = self.accounts[x.sender]
-            receiver = self.accounts[x.receiver]
-
-            sender.balance -= x.amount
-            receiver.balance += x.amount
-
-            sender.nonce = x.nonce  # Mettre a jour le nonce confirme de l'expediteur
-
-
-
-    # Miner les transactions en attente et les ajouter a la blockchain
+    # Miner les transactions en attente et les ajouter au block
     def mine_pending_transactions(self):
 
         # S'il n'y a aucune transaction en attente, retourner None
@@ -187,6 +174,20 @@ class Blockchain:
         self.pending_transactions = self.pending_transactions[len(selected_transactions):]
 
         return block
+
+
+    
+    # Calculer le nouveau solde et le nonce des comptes apres l'ajout d'un bloc
+    def update_accounts(self, selected_transactions):
+
+        for x in selected_transactions:
+            sender = self.accounts[x.sender]
+            receiver = self.accounts[x.receiver]
+
+            sender.balance -= x.amount
+            receiver.balance += x.amount
+
+            sender.nonce = x.nonce  # Mettre a jour le nonce confirme de l'expediteur
  
 
 

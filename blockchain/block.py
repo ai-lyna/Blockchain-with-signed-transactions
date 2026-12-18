@@ -1,5 +1,5 @@
 # Block a les responsabilites suivantes :
-# regrouper une liste de transactions et la lier au bloc precedent (previous_hash)
+# regrouper une liste de transactions et la lier au bloc precedent (previous_hash) -> to review
 # calculer la racine de Merkle des transactions (merkle_root)
 # construire le header et calculer son hash (calculate_hash)
 # la preuve de travail : trouver un hash qui respecte la difficulte (mine)
@@ -40,8 +40,8 @@ class Block:
         self.index = index
         self.previous_hash = previous_hash  # le hash du block precendant
         self.timestamp = timestamp if timestamp is not None else time.time()
-        self.difficulty = difficulty
-        self.pow_nonce = pow_nonce
+        self.difficulty = difficulty 
+        self.pow_nonce = pow_nonce 
 
         # corps du block
         self.transactions = transactions  # la liste des transactions du block
@@ -59,7 +59,7 @@ class Block:
             "timestamp" : self.timestamp,
             "difficulty" : self.difficulty,
             "merkle_root" : self.merkle_root,
-            "pow_nonce" : self.pow_nonce
+            "pow_nonce" : self.pow_nonce 
         }
 
 
