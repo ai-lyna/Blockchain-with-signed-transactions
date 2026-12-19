@@ -1,12 +1,24 @@
-import key_generation
-from point_operation import point_scalar_mult
-from parameters import *
+from . import key_generation
+from .curvePoint_operation import point_scalar_mult
+from .parameters import *
+from .enoding_decoding import encode_point
 
 seed , public_key= key_generation.generate_keypair() # recupere la seed generee dans key_generation.py
 
 #message doit etre en bytes
 def sign_message(seed,public_key,message):
     """Fonction de signature d'un message avec la cle privee et la cle publique."""
+    if not isinstance(seed,(bytes,bytearray)) or len(seed) != 32:
+        raise TypeError("seed doit être un bytes ou bytearray de 32 octets.")
+    if not isinstance(public_key,(bytes,bytearray)) or len(public_key) != 32:
+        raise TypeError("La cle publique doit etre une suite d'octets de 32 octets.")
+    if not isinstance(message,bytes):
+        raise TypeError("Le message doit etre une suite d'octets.")
+    
+    seed = bytes(seed)  # Convertir seed en bytes si ce n'est pas déjà le cas
+    public_key = bytes(public_key)  # Convertir public_key en bytes si ce n'est pas déjà le cas
+    message = bytes(message)  # Convertir message en bytes si ce n'est pas déjà le cas
+    
     h = key_generation.sha512(seed) # hashage de la seed avec sha512
     
     h0 = h[:32] # cles 32 premiers octets du hachage utilise pour la cle privee

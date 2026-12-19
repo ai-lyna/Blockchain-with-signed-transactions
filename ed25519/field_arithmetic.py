@@ -1,4 +1,4 @@
-from parameters import P, L, SQRT_M1
+from .parameters import P, L, SQRT_M1
 
 def is_integer(a):
     return isinstance(a, int) and not isinstance(a, bool)
@@ -46,6 +46,7 @@ def field_sub(a, b):
 
 def field_mul(a, b):       
     _verifier_entier(b)
+    _verifier_entier(a)
     return (a * b) % P
 
 

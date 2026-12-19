@@ -1,11 +1,12 @@
 import secrets #generateur de nombres aleatoires cryptographiquement sécurises
 import hashlib #pour le hachage cryptographique
-from parameters import *
-from point_operation import point_scalar_mult
-
+from .parameters import *
+from .curvePoint_operation import point_scalar_mult
+from .enoding_decoding import encode_point
 def generate_seed():
     """valeur secrete initiale  differente a chaque execution du programme. """
     return secrets.token_bytes(32)
+    
 
 def sha512(data):
     """Fonction de hachage SHA-512."""
@@ -17,6 +18,12 @@ def sha512(data):
 def clamp_scalar(h0):
     """Fonction de clamp pour la cle privee."""
     """clamp_scalar(h0) ajuste les bits de h0 pour obtenir une cle privee valide."""
+    if not isinstance(h0, (bytes, bytearray)):
+        raise TypeError("h0 doit etre une suite d'octets.")
+
+    if len(h0) != 32:
+        raise ValueError("h0 doit contenir exactement 32 octets.")
+    
     h0_byte = bytearray(h0)  # Convertir en bytearray pour pouvoir modifier les bits
     h0_byte[0] &= 248  # Mettre a zero les 3 derniers bits du premier octet
     h0_byte[31] &= 127  # Mettre a zero le bit le plus significatif du dernier octet
