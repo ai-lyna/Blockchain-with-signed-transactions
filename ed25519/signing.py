@@ -3,7 +3,7 @@ from .curvePoint_operation import point_scalar_mult
 from .parameters import *
 from .enoding_decoding import encode_point
 
-seed , public_key= key_generation.generate_keypair() # recupere la seed generee dans key_generation.py
+
 
 #message doit etre en bytes
 def sign_message(seed,public_key,message):
@@ -26,6 +26,11 @@ def sign_message(seed,public_key,message):
 
     h0_bytes = key_generation.clamp_scalar(h0) #convertir en bytearray pour pouvoir modifier les bits et ajuster les bits de h0 pour obtenir une cle privee valide
     a= int.from_bytes(h0_bytes, 'little')  # Convertir en entier en utilisant l'ordre des octets little-endian
+    A = point_scalar_mult(a, POINT_BASE)
+    expected_public_key = encode_point(A)
+
+    if public_key != expected_public_key:
+        raise ValueError("La clé publique ne correspond pas à la seed.")
 
     r_hah = key_generation.sha512(prefix + message) # hashage de la concatenation de prefix et du message avec sha512
     r = int.from_bytes(r_hah, 'little') % L # Convertir en entier en utilisant l'ordre des octets little-endian et prendre le modulo L
