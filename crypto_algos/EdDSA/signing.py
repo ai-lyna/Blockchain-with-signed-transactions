@@ -1,7 +1,7 @@
-import key_generation
-from point_operation import point_scalar_mult
-from parameters import *
-from encoding_decoding import encode_point
+from . import key_generation
+from .curvePoint_operation import point_scalar_mult
+from .parameters import *
+from .encoding_decoding import encode_point
 
 seed , public_key= key_generation.generate_keypair() # recupere la seed generee dans key_generation.py
 

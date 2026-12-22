@@ -9,6 +9,27 @@ import hashlib
 import json
 import time
 
+from crypto_algos.ECDSA import signature_ecdsa
+from crypto_algos.ECDSA.secp256k1 import p, n
+from crypto_algos.EdDSA.verification import verify as eddsa_verify
+
+
+# retrouve le point (x, y) a partir d'une cle publique ECDSA compressee
+def _decompresser(public_key):
+    if len(public_key) != 33 or public_key[0] not in (2, 3):
+        return None
+    x = int.from_bytes(public_key[1:], "big")
+    if x >= p:
+        return None
+    y2 = (pow(x, 3, p) + 7) % p
+    y = pow(y2, (p + 1) // 4, p)
+    if y * y % p != y2:
+        return None
+    if y & 1 != public_key[0] & 1:
+        y = p - y
+    return (x, y)
+
+
 class Transaction:
     def __init__(self,sender,receiver,amount,nonce,signature,signature_type, timestamp=None):
         self.sender = sender  # la cle public de l'expéditeur
@@ -58,14 +79,30 @@ class Transaction:
 
     
 
-    # verifie la signature
-    # Gets the sender's public key.
-    # Reconstructs the data using data_to_sign().
-    # Calls the appropriate verification algorithm.
-    # Returns True or False.
+    # verifie la signature avec la cle publique de l'expediteur (self.sender, en hexadecimal)
+    # retourne True ou False, ne leve pas d'exception sur des donnees invalides
     def verify_signature(self):
-        # TODO : remplacer par la vraie verification ECDSA / EdDSA du coequipier
-        return True
+        try:
+            public_key = bytes.fromhex(self.sender)
+            signature = bytes.fromhex(self.signature)
+        except (TypeError, ValueError):
+            return False
+
+        if len(signature) != 64:
+            return False
+
+        if self.signature_type == "EdDSA":
+            return eddsa_verify(public_key, self.data_to_sign(), signature)
+
+        if self.signature_type == "ECDSA":
+            Q = _decompresser(public_key)
+            r = int.from_bytes(signature[:32], "big")
+            s = int.from_bytes(signature[32:], "big")
+            if Q is None or s > n // 2:
+                return False
+            return signature_ecdsa.verify(Q, self.data_to_sign(), (r, s))
+
+        return False
 
 
     # calculer le hash de la transaction apres signature

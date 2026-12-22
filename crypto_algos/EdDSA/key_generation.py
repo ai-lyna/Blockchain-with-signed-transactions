@@ -1,8 +1,8 @@
 import secrets #generateur de nombres aleatoires cryptographiquement sécurises
 import hashlib #pour le hachage cryptographique
-from parameters import *
-from point_operation import point_scalar_mult
-from encoding_decoding import encode_point
+from .parameters import *
+from .curvePoint_operation import point_scalar_mult
+from .encoding_decoding import encode_point
 
 def generate_seed():
     """valeur secrete initiale  differente a chaque execution du programme. """

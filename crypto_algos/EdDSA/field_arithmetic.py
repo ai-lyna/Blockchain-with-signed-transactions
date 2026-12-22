@@ -1,4 +1,4 @@
-from parameters import P, L, SQRT_M1
+from .parameters import P, L, SQRT_M1
 
 def is_integer(a):
     return isinstance(a, int) and not isinstance(a, bool)

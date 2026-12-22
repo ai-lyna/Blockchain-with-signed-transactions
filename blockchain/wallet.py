@@ -4,15 +4,15 @@
 # signature de la transaction
 # c'est le SEUL fichier qui manipule la cle privee
 
-import secrets
 import json
 import os
-import hashlib
+
+from crypto_algos.ECDSA import signature_ecdsa
+from crypto_algos.ECDSA.secp256k1 import n
+from crypto_algos.EdDSA import key_generation, signing
 
 
 class Wallet:
-
-    N_SECP256K1 = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
 
     def __init__(self, name, scheme, private_key, public_key):
         self.name = name
@@ -21,42 +21,18 @@ class Wallet:
         self.public_key = public_key
 
     @staticmethod
-    def public_from_private(scheme, priv):
-        # TEMPORARY PLACEHOLDER - NOT REAL CRYPTOGRAPHY
-
-        if scheme == "ECDSA":
-            h = hashlib.sha256(
-                b"ECDSA" + priv.to_bytes(32, "big")
-            ).digest()
-
-            return b"\x02" + h
-
-        elif scheme == "EdDSA":
-            return hashlib.sha256(b"EdDSA" + priv).digest()
-
-        else:
-            raise ValueError("Unsupported signature scheme")
-
-
-
-    @staticmethod
     def generate_keypair(scheme):
-        # TEMPORARY PLACEHOLDER - NOT REAL CRYPTOGRAPHY
 
         if scheme == "ECDSA":
-            priv = 1 + secrets.randbelow(
-                Wallet.N_SECP256K1 - 1
-            )
+            d, Q = signature_ecdsa.keygen()
+            # cle publique compressee (33 octets) : 02/03 selon la parite de y, puis x
+            public_key = bytes([2 + (Q[1] & 1)]) + Q[0].to_bytes(32, "big")
+            return d, public_key
 
-        elif scheme == "EdDSA":
-            priv = secrets.token_bytes(32)
+        if scheme == "EdDSA":
+            return key_generation.generate_keypair()  # (seed, cle publique)
 
-        else:
-            raise ValueError("Unsupported signature scheme")
-
-        pub = Wallet.public_from_private(scheme, priv)
-
-        return priv, pub
+        raise ValueError("Unsupported signature scheme")
 
 
 
@@ -125,6 +101,11 @@ class Wallet:
 
 
     # on signe la transaction ici pour preserver la cle privee et pour que wallet soit le seul fichier a manipuler la cle privee
-    def sign(self,data):
-        # TODO : remplacer par la vraie signature ECDSA / EdDSA du coequipier
-        return True
+    # retourne la signature en hexadecimal (64 octets) pour pouvoir la mettre en JSON
+    def sign(self, data):
+        if self.scheme == "ECDSA":
+            r, s = signature_ecdsa.sign(self.private_key, data)
+            s = min(s, n - s)  # "low-s" : une seule signature acceptee par (r, s)
+            return (r.to_bytes(32, "big") + s.to_bytes(32, "big")).hex()
+
+        return signing.sign_message(self.private_key, self.public_key, data).hex()

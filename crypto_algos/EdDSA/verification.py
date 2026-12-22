@@ -1,8 +1,7 @@
-import key_generation 
-from point_operation import *
-from parameters import *
-from encoding_decoding import decode_point
-from curvePoint_operation import is_on_curve
+from . import key_generation
+from .parameters import *
+from .encoding_decoding import decode_point
+from .curvePoint_operation import *
 
 def verify(public_key,message,signature):
     """Fonction de verification d'une signature avec la cle publique et le message."""

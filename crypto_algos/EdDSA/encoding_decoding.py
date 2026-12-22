@@ -1,8 +1,8 @@
 
-from curvePoint_operation import is_on_curve
-from parameters import P, D
+from .curvePoint_operation import is_on_curve
+from .parameters import P, D
 
-from field_arithmetic import (
+from .field_arithmetic import (
     is_integer,
     field_add,
     field_sub,

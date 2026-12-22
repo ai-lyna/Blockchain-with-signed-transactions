@@ -5,9 +5,9 @@
 import hashlib
 import secrets
 
-from modulaire import inverse_modulaire
-from secp256k1 import n, G, est_sur_courbe, addition_points, multiplication_scalaire
-from rfc6979 import rfc6979_k
+from .modulaire import inverse_modulaire
+from .secp256k1 import n, G, est_sur_courbe, addition_points, multiplication_scalaire
+from .rfc6979 import rfc6979_k
 
 
 def hacher_message(message):
