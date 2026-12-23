@@ -11,7 +11,7 @@ import time
 
 from crypto_algos.ECDSA import signature_ecdsa
 from crypto_algos.ECDSA.secp256k1 import p, n
-from crypto_algos.EdDSA.verification import verify as eddsa_verify
+from crypto_algos.ed25519.verification import verify as eddsa_verify
 
 
 # retrouve le point (x, y) a partir d'une cle publique ECDSA compressee

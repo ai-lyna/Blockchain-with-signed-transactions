@@ -9,7 +9,7 @@ import os
 
 from crypto_algos.ECDSA import signature_ecdsa
 from crypto_algos.ECDSA.secp256k1 import n
-from crypto_algos.EdDSA import key_generation, signing
+from crypto_algos.ed25519 import key_generation, signing
 
 
 class Wallet:

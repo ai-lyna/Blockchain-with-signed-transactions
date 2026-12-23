@@ -5,7 +5,7 @@
 import hashlib
 import secrets
 
-from modulaire import inverse_modulaire
+from crypto_algos.ECDSA.modulaire import inverse_modulaire
 from crypto_algos.ECDSA.secp256k1 import n, G, est_sur_courbe, addition_points, multiplication_scalaire
 from crypto_algos.ECDSA.rfc6979 import rfc6979_k
 
