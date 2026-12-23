@@ -2,7 +2,7 @@
 # Tests de vérification de la courbe secp256k1.
 
 from modulaire import inverse_modulaire
-from secp256k1 import p, n, G, est_sur_courbe, addition_points, multiplication_scalaire
+from crypto_algos.ECDSA.secp256k1 import p, n, G, est_sur_courbe, addition_points, multiplication_scalaire
 
 # Test 1 : inverse modulaire
 assert (inverse_modulaire(7, p) * 7) % p == 1

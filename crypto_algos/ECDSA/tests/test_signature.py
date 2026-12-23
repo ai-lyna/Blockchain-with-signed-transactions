@@ -1,8 +1,8 @@
 # test_signature.py
 # Tests de la génération de clés, de la signature et de la vérification.
 
-from secp256k1 import n, G, est_sur_courbe, multiplication_scalaire
-from signature_ecdsa import keygen, sign, verify
+from crypto_algos.ECDSA.secp256k1 import n, G, est_sur_courbe, multiplication_scalaire
+from crypto_algos.ECDSA.signature_ecdsa import keygen, sign, verify
 
 # Test 1 : la clé publique est bien sur la courbe et vaut d*G
 d, Q = keygen()

@@ -2,7 +2,7 @@
 # Courbe elliptique secp256k1 : y^2 = x^3 + 7 sur le corps fini F_p.
 # Un point est un couple (x, y). Le point à l'infini est représenté par None.
 
-from .modulaire import inverse_modulaire
+from crypto_algos.ECDSA.modulaire import inverse_modulaire
 
 # ----- Paramètres de la courbe -----
 p = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F  # module du corps

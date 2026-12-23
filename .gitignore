@@ -2,3 +2,4 @@ blockchain/wallet/
 blockchain/data/
 /project_code.txt
 /project.py
+.pytest_cache/

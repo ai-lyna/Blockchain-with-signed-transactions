@@ -2,9 +2,9 @@
 # Tests du nonce déterministe RFC 6979.
 
 import hashlib
-from rfc6979 import rfc6979_k
-from secp256k1 import n
-from signature_ecdsa import keygen, sign, verify, hacher_message
+from crypto_algos.ECDSA.rfc6979 import rfc6979_k
+from crypto_algos.ECDSA.secp256k1 import n
+from crypto_algos.ECDSA.signature_ecdsa import keygen, sign, verify, hacher_message
 
 # Test 1 : vecteur officiel de la RFC 6979 (annexe A.2.5, courbe P-256, SHA-256, message "sample")
 n_p256 = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
