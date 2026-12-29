@@ -114,3 +114,9 @@ EdDSA key generation, signing and verification times, compared with the referenc
 ```bash
 python -m pytest crypto_algos/ed25519/tests/test_edDSA.py -k performance -s
 ```
+ECDSA key generation, signing and verification times, compared with the reference library `python-ecdsa` (also checks that both implementations give identical keys and signatures):
+
+```
+python crypto_algos/ECDSA/compar_ecdsa.py
+```
+
