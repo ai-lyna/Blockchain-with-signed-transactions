@@ -1,46 +1,60 @@
 # test_signature.py
 # Tests de la génération de clés, de la signature et de la vérification.
 
-from crypto_algos.ECDSA.secp256k1 import n, G, est_sur_courbe, multiplication_scalaire
-from crypto_algos.ECDSA.signature_ecdsa import keygen, sign, verify
+import pytest
 
-# Test 1 : la clé publique est bien sur la courbe et vaut d*G
-d, Q = keygen()
-assert 1 <= d < n
-assert est_sur_courbe(Q) and Q == multiplication_scalaire(d, G)
-print("Test 1 réussi : clés correctes")
+from secp256k1 import n, G, est_sur_courbe, multiplication_scalaire
+from signature_ecdsa import keygen, sign, verify
 
-# Test 2 : une signature valide est acceptée
-msg = "Alice envoie 5 pièces à Bob"
-sig = sign(d, msg)
-assert verify(Q, msg, sig)
-print("Test 2 réussi : signature valide acceptée")
+MESSAGE = "Alice envoie 5 pièces à Bob"
 
-# Test 3 : un message modifié est rejeté
-assert not verify(Q, "Alice envoie 500 pièces à Bob", sig)
-print("Test 3 réussi : message modifié rejeté")
 
-# Test 4 : une autre clé publique est rejetée
-d2, Q2 = keygen()
-assert not verify(Q2, msg, sig)
-print("Test 4 réussi : mauvaise clé publique rejetée")
+@pytest.fixture
+def cles():
+    """Fournit une paire de clés neuve à chaque test."""
+    return keygen()
 
-# Test 5 : une signature modifiée est rejetée
-r, s = sig
-assert not verify(Q, msg, (r, (s + 1) % n))
-assert not verify(Q, msg, (0, s)) and not verify(Q, msg, (r, 0))
-print("Test 5 réussi : signature modifiée rejetée")
 
-# Test 6 : 20 signatures aléatoires, toutes valides
-for i in range(20):
-    dd, QQ = keygen()
-    mm = "message numéro " + str(i)
-    assert verify(QQ, mm, sign(dd, mm))
-print("Test 6 réussi : 20 signatures aléatoires valides")
+def test_cles_correctes(cles):
+    d, Q = cles
+    assert 1 <= d < n
+    assert est_sur_courbe(Q) and Q == multiplication_scalaire(d, G)
 
-# Test 7 : avec un nonce imposé, r est bien l'abscisse de k*G
-k = 123456789
-r, s = sign(d, msg, k)
-assert r == multiplication_scalaire(k, G)[0] % n
-assert verify(Q, msg, (r, s))
-print("Test 7 réussi : nonce imposé correct")
+
+def test_signature_valide_acceptee(cles):
+    d, Q = cles
+    assert verify(Q, MESSAGE, sign(d, MESSAGE))
+
+
+def test_message_modifie_rejete(cles):
+    d, Q = cles
+    assert not verify(Q, "Alice envoie 500 pièces à Bob", sign(d, MESSAGE))
+
+
+def test_mauvaise_cle_publique_rejetee(cles):
+    d, Q = cles
+    _, Q2 = keygen()
+    assert not verify(Q2, MESSAGE, sign(d, MESSAGE))
+
+
+def test_signature_modifiee_rejetee(cles):
+    d, Q = cles
+    r, s = sign(d, MESSAGE)
+    assert not verify(Q, MESSAGE, (r, (s + 1) % n))
+    assert not verify(Q, MESSAGE, (0, s))
+    assert not verify(Q, MESSAGE, (r, 0))
+
+
+@pytest.mark.parametrize("i", range(20))
+def test_signatures_aleatoires_valides(i):
+    d, Q = keygen()
+    message = "message numéro " + str(i)
+    assert verify(Q, message, sign(d, message))
+
+
+def test_nonce_impose_donne_le_bon_r(cles):
+    d, Q = cles
+    k = 123456789
+    r, s = sign(d, MESSAGE, k)
+    assert r == multiplication_scalaire(k, G)[0] % n
+    assert verify(Q, MESSAGE, (r, s))
