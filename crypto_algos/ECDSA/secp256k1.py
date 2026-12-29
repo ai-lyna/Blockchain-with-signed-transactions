@@ -1,4 +1,4 @@
-# secp256k1.py
+﻿# secp256k1.py
 # Courbe elliptique secp256k1 : y^2 = x^3 + 7 sur le corps fini F_p.
 # Un point est un couple (x, y). Le point à l'infini est représenté par None.
 

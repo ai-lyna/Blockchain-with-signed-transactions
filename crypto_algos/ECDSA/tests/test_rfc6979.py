@@ -1,11 +1,11 @@
-# test_rfc6979.py
+﻿# test_rfc6979.py
 # Tests du nonce déterministe RFC 6979.
 
 import hashlib
 
-from rfc6979 import rfc6979_k
-from secp256k1 import n
-from signature_ecdsa import keygen, sign, verify, hacher_message
+from crypto_algos.ECDSA.rfc6979 import rfc6979_k
+from crypto_algos.ECDSA.secp256k1 import n
+from crypto_algos.ECDSA.signature_ecdsa import keygen, sign, verify, hacher_message
 
 MESSAGE = "Alice envoie 5 pièces à Bob"
 

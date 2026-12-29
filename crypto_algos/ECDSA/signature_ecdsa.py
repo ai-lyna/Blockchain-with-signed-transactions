@@ -1,4 +1,4 @@
-# signature_ecdsa.py
+﻿# signature_ecdsa.py
 # Schéma de signature ECDSA sur la courbe secp256k1 :
 # génération de clés, signature (nonce déterministe RFC 6979, forme low-s)
 # et vérification.

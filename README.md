@@ -81,9 +81,7 @@ python -m pytest crypto_algos/ed25519
 ECDSA (scripts to run one by one):
 
 ```bash
-python -m crypto_algos.ECDSA.tests.test_ecdsa
-python -m crypto_algos.ECDSA.tests.test_rfc6979
-python -m crypto_algos.ECDSA.tests.test_signature
+python -m pytest crypto_algos/ECDSA 
 ```
 
 ## Security analysis: simulated attacks on EdDSA

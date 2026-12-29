@@ -1,4 +1,4 @@
-# attaque_nonce.py
+﻿# attaque_nonce.py
 # Démonstration de l'attaque par réutilisation du nonce en ECDSA :
 # deux signatures faites avec le même k permettent de retrouver la clé privée.
 

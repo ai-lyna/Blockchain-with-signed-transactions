@@ -1,4 +1,4 @@
-# rfc6979.py
+﻿# rfc6979.py
 # Génération déterministe du nonce k pour ECDSA (RFC 6979, section 3.2).
 # Principe : k est dérivé de la clé privée d et de l'empreinte du message
 # à l'aide du générateur pseudo-aléatoire HMAC_DRBG (HMAC avec SHA-256).

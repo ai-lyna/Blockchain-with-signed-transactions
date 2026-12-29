@@ -1,4 +1,4 @@
-# test_low_s.py
+﻿# test_low_s.py
 # Malléabilité de (r, s) et contre-mesure low-s.
 
 from crypto_algos.ECDSA.secp256k1 import n

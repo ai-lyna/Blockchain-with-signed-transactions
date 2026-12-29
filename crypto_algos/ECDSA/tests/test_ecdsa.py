@@ -1,8 +1,8 @@
-# test_ecdsa.py
+﻿# test_ecdsa.py
 # Tests de la courbe secp256k1 et de l'arithmétique modulaire.
 
-from modulaire import inverse_modulaire
-from secp256k1 import p, n, G, est_sur_courbe, addition_points, multiplication_scalaire
+from crypto_algos.ECDSA.modulaire import inverse_modulaire
+from crypto_algos.ECDSA.secp256k1 import p, n, G, est_sur_courbe, addition_points, multiplication_scalaire
 
 
 def test_inverse_modulaire():

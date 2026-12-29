@@ -1,4 +1,4 @@
-# modulaire.py
+﻿# modulaire.py
 # Arithmétique modulaire : calcul de l'inverse modulaire.
 
 def inverse_modulaire(a, m):

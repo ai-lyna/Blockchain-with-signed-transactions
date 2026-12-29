@@ -1,10 +1,10 @@
-# test_signature.py
+﻿# test_signature.py
 # Tests de la génération de clés, de la signature et de la vérification.
 
 import pytest
 
-from secp256k1 import n, G, est_sur_courbe, multiplication_scalaire
-from signature_ecdsa import keygen, sign, verify
+from crypto_algos.ECDSA.secp256k1 import n, G, est_sur_courbe, multiplication_scalaire
+from crypto_algos.ECDSA.signature_ecdsa import keygen, sign, verify
 
 MESSAGE = "Alice envoie 5 pièces à Bob"
 
