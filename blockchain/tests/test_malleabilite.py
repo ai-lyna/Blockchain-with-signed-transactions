@@ -1,4 +1,5 @@
-#test pour la  malleabilite des signatures
+# Test de la malleabilite des signatures : un attaquant modifie une signature
+# La blockchain doit refuser la signature modifiee.
 
 from crypto_algos.ECDSA import signature_ecdsa
 from crypto_algos.ECDSA.secp256k1 import n
@@ -8,6 +9,8 @@ from blockchain.transaction import _decompresser
 L = 2**252 + 27742317777372353535851937790883648493
 
 
+# ECDSA : si (r, s) est valide, (r, n - s) l'est aussi mathematiquement ;
+# la blockchain doit refuser cette deuxieme forme (regle "low-s")
 def test_ecdsa_low_s(chaine, comptes):
     tx = chaine.create_transaction(comptes["alice"], comptes["bob"], 5)
     r = int.from_bytes(bytes.fromhex(tx.signature)[:32], "big")
@@ -27,6 +30,8 @@ def test_ecdsa_low_s(chaine, comptes):
     assert not tx.verify_signature()
 
 
+# EdDSA : remplacer S par S + L ne change pas l'equation de verification ;
+# la signature doit etre refusee car S doit etre inferieur a L
 def test_eddsa_s_plus_L(chaine, comptes):
     tx = chaine.create_transaction(comptes["bob"], comptes["alice"], 5)
     signature = bytes.fromhex(tx.signature)

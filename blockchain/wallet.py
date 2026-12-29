@@ -103,9 +103,10 @@ class Wallet:
     # on signe la transaction ici pour preserver la cle privee et pour que wallet soit le seul fichier a manipuler la cle privee
     # retourne la signature en hexadecimal (64 octets) pour pouvoir la mettre en JSON
     def sign(self, data):
+        # 1er algorithme : ECDSA
         if self.scheme == "ECDSA":
             r, s = signature_ecdsa.sign(self.private_key, data)
             s = min(s, n - s)  # "low-s" : une seule signature acceptee par (r, s)
             return (r.to_bytes(32, "big") + s.to_bytes(32, "big")).hex()
-
+        # 2e algorithme : EdDSA (Ed25519)
         return signing.sign_message(self.private_key, self.public_key, data).hex()
