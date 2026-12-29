@@ -1,7 +1,6 @@
 from blockchain.account_manager import create_account
 from blockchain.blockchain import Blockchain
 
-
 # les 5 comptes du projet (utilises par la demo ET par les tests)
 def creer_comptes():
     return {
