@@ -78,7 +78,7 @@ EdDSA only (includes the comparison with the `cryptography` library):
 python -m pytest crypto_algos/ed25519
 ```
 
-ECDSA (scripts to run one by one):
+ECDSA :
 
 ```bash
 python -m pytest crypto_algos/ECDSA 
