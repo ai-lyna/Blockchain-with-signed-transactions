@@ -1,35 +1,35 @@
 # test_ecdsa.py
-# Tests de vérification de la courbe secp256k1.
+# Tests de la courbe secp256k1 et de l'arithmétique modulaire.
 
-from crypto_algos.ECDSA.modulaire import inverse_modulaire
-from crypto_algos.ECDSA.secp256k1 import p, n, G, est_sur_courbe, addition_points, multiplication_scalaire
+from modulaire import inverse_modulaire
+from secp256k1 import p, n, G, est_sur_courbe, addition_points, multiplication_scalaire
 
-# Test 1 : inverse modulaire
-assert (inverse_modulaire(7, p) * 7) % p == 1
-print("Test 1 réussi : inverse modulaire correct")
 
-# Test 2 : le point de base appartient à la courbe
-assert est_sur_courbe(G)
-print("Test 2 réussi : G est sur la courbe")
+def test_inverse_modulaire():
+    assert (inverse_modulaire(7, p) * 7) % p == 1
 
-# Test 3 : 2G calculé par doublement et par multiplication scalaire
-assert addition_points(G, G) == multiplication_scalaire(2, G)
-print("Test 3 réussi : G + G = 2G")
 
-# Test 4 : valeur connue de 2G (valeur publique de secp256k1)
-x2G = 0xC6047F9441ED7D6D3045406E95C07CD85C778E4B8CEF3CA7ABAC09B95C709EE5
-assert multiplication_scalaire(2, G)[0] == x2G
-print("Test 4 réussi : 2G conforme à la valeur connue")
+def test_g_sur_la_courbe():
+    assert est_sur_courbe(G)
 
-# Test 5 : n * G doit donner le point à l'infini
-assert multiplication_scalaire(n, G) is None
-print("Test 5 réussi : n*G = point à l'infini")
 
-# Test 6 : (n-1) * G = -G
-x, y = G
-assert multiplication_scalaire(n - 1, G) == (x, (-y) % p)
-print("Test 6 réussi : (n-1)*G = -G")
+def test_doublement_egal_multiplication_par_2():
+    assert addition_points(G, G) == multiplication_scalaire(2, G)
 
-# Test 7 : tous les résultats restent sur la courbe
-assert est_sur_courbe(multiplication_scalaire(123456789, G))
-print("Test 7 réussi : résultat sur la courbe")
+
+def test_valeur_connue_de_2g():
+    x2G = 0xC6047F9441ED7D6D3045406E95C07CD85C778E4B8CEF3CA7ABAC09B95C709EE5
+    assert multiplication_scalaire(2, G)[0] == x2G
+
+
+def test_n_fois_g_est_le_point_a_linfini():
+    assert multiplication_scalaire(n, G) is None
+
+
+def test_n_moins_1_fois_g_est_l_oppose_de_g():
+    x, y = G
+    assert multiplication_scalaire(n - 1, G) == (x, (-y) % p)
+
+
+def test_resultat_sur_la_courbe():
+    assert est_sur_courbe(multiplication_scalaire(123456789, G))
