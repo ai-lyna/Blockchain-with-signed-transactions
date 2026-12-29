@@ -23,7 +23,7 @@ def creer_bloc(scheme, nombre):
         tx.signature = expediteur.sign(tx.data_to_sign())
         transactions.append(tx)
 
-    bloc = Block(index=1, transactions=transactions, previous_hash="0" * 64, difficulty=1)
+    bloc = Block(index=1, transactions=transactions, previous_hash="0" * 64, difficulty=3)
     bloc.mine()
     return bloc
 

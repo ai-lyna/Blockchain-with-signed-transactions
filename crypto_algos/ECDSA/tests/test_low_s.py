@@ -1,8 +1,9 @@
 # test_low_s.py
 # Démonstration de la malléabilité de (r, s) et de la contre-mesure low-s.
 
-from secp256k1 import n
-from signature_ecdsa import keygen, sign, verify
+from crypto_algos.ECDSA.secp256k1 import n
+from crypto_algos.ECDSA.signature_ecdsa import keygen, sign, verify
+
 
 d, Q = keygen()
 msg = "Alice envoie 5 pièces à Bob"

@@ -23,7 +23,7 @@ def test_ecdsa_low_s(chaine, comptes):
 
     # pour ECDSA seul, cette signature reste valide...
     Q = _decompresser(bytes.fromhex(tx.sender))
-    assert signature_ecdsa.verify(Q, tx.data_to_sign(), (r, n - s))
+    assert signature_ecdsa.verify(Q, tx.data_to_sign(), (r, n - s), exiger_low_s=False)
     # ...et le hash de la transaction changerait...
     assert tx.hash_transaction() != hash_original
     # ...mais la blockchain la refuse

@@ -2,9 +2,9 @@
 # Démonstration de l'attaque par réutilisation du nonce en ECDSA :
 # deux signatures faites avec le même k permettent de retrouver la clé privée.
 
-from modulaire import inverse_modulaire
-from secp256k1 import n, G, multiplication_scalaire
-from signature_ecdsa import keygen, sign, verify, hacher_message, nonce_aleatoire
+from crypto_algos.ECDSA.modulaire import inverse_modulaire
+from crypto_algos.ECDSA.secp256k1 import n, G, multiplication_scalaire
+from crypto_algos.ECDSA.signature_ecdsa import keygen, sign, verify, hacher_message, nonce_aleatoire
 
 
 def recuperer_cle_privee(Q, message1, signature1, message2, signature2):
