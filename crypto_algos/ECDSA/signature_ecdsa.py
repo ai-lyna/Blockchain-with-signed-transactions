@@ -1,13 +1,14 @@
 # signature_ecdsa.py
 # Schéma de signature ECDSA sur la courbe secp256k1 :
-# génération de clés, signature (nonce déterministe RFC 6979) et vérification.
+# génération de clés, signature (nonce déterministe RFC 6979, forme low-s)
+# et vérification.
 
 import hashlib
 import secrets
 
-from crypto_algos.ECDSA.modulaire import inverse_modulaire
-from crypto_algos.ECDSA.secp256k1 import n, G, est_sur_courbe, addition_points, multiplication_scalaire
-from crypto_algos.ECDSA.rfc6979 import rfc6979_k
+from modulaire import inverse_modulaire
+from secp256k1 import n, G, est_sur_courbe, addition_points, multiplication_scalaire
+from rfc6979 import rfc6979_k
 
 
 def hacher_message(message):
@@ -49,15 +50,24 @@ def sign(d, message, k=None):
     if s == 0:
         raise ValueError("s nul : nonce invalide")
 
+    # Normalisation low-s : on choisit la plus petite des deux valeurs s et n - s
+    if s > n // 2:
+        s = n - s
+
     return (r, s)
 
 
-def verify(Q, message, signature):
-    """Vérifie la signature (r, s) du message avec la clé publique Q."""
+def verify(Q, message, signature, exiger_low_s=True):
+    """Vérifie la signature (r, s) du message avec la clé publique Q.
+    Si exiger_low_s est vrai, les signatures avec s > n/2 sont refusées."""
     r, s = signature
 
     # 1. Vérification des intervalles de r et s
     if not (1 <= r < n and 1 <= s < n):
+        return False
+
+    # 1 bis. Contre-mesure à la malléabilité : s doit être "petit" (low-s)
+    if exiger_low_s and s > n // 2:
         return False
 
     # 2. Vérification de la clé publique
