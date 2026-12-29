@@ -1,28 +1,31 @@
 # test_low_s.py
-# Démonstration de la malléabilité de (r, s) et de la contre-mesure low-s.
+# Malléabilité de (r, s) et contre-mesure low-s.
 
 from secp256k1 import n
 from signature_ecdsa import keygen, sign, verify
 
-d, Q = keygen()
-msg = "Alice envoie 5 pièces à Bob"
-r, s = sign(d, msg)
+MESSAGE = "Alice envoie 5 pièces à Bob"
 
-# Test 1 : toutes les signatures produites sont en forme low-s
-for i in range(20):
-    dd, QQ = keygen()
-    rr, ss = sign(dd, "message " + str(i))
-    assert ss <= n // 2
-print("Test 1 réussi : sign produit toujours s <= n/2")
 
-# Test 2 : la signature originale est acceptée
-assert verify(Q, msg, (r, s))
-print("Test 2 réussi : signature originale acceptée")
+def test_sign_produit_toujours_low_s():
+    for i in range(20):
+        d, _ = keygen()
+        _, s = sign(d, "message " + str(i))
+        assert s <= n // 2
 
-# Test 3 : la signature modifiée (r, n - s) est mathématiquement valide
-assert verify(Q, msg, (r, n - s), exiger_low_s=False)
-print("Test 3 réussi : (r, n-s) est aussi valide sans la règle low-s (malléabilité)")
 
-# Test 4 : avec la règle low-s, la signature modifiée est rejetée
-assert not verify(Q, msg, (r, n - s))
-print("Test 4 réussi : (r, n-s) rejetée avec low-s")
+def test_signature_originale_acceptee():
+    d, Q = keygen()
+    assert verify(Q, MESSAGE, sign(d, MESSAGE))
+
+
+def test_signature_modifiee_valide_sans_la_regle_low_s():
+    d, Q = keygen()
+    r, s = sign(d, MESSAGE)
+    assert verify(Q, MESSAGE, (r, n - s), exiger_low_s=False)
+
+
+def test_signature_modifiee_rejetee_avec_low_s():
+    d, Q = keygen()
+    r, s = sign(d, MESSAGE)
+    assert not verify(Q, MESSAGE, (r, n - s))
