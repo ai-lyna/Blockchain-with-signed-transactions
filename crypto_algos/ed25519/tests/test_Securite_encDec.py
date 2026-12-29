@@ -1,4 +1,4 @@
-"""Tests de sécurité de enoding_decoding.py
+"""Tests de sécurité de encoding_decoding.py
 """
 import os
 import random
@@ -6,7 +6,7 @@ import random
 import pytest
 
 from ed25519.parameters import P, L, POINT_BASE, NEUTRE
-from ed25519.enoding_decoding import encode_point, decode_point, recover_x
+from ed25519.encoding_decoding import encode_point, decode_point, recover_x
 from ed25519.curvePoint_operation import (
     is_on_curve, point_add, point_negate, point_scalar_mult, is_small_order,
 )

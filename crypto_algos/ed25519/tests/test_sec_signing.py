@@ -7,7 +7,7 @@ from ed25519 import signing
 from ed25519.signing import sign_message
 from ed25519.verification import verify
 from ed25519.key_generation import generate_keypair, clamp_scalar
-from ed25519.enoding_decoding import decode_point, encode_point
+from ed25519.encoding_decoding import decode_point, encode_point
 from ed25519.curvePoint_operation import is_in_prime_subgroup, point_scalar_mult
 from ed25519.parameters import L, POINT_BASE, NEUTRE
 

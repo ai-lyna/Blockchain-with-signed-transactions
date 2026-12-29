@@ -1,8 +1,8 @@
 
-from curvePoint_operation import is_on_curve
-from parameters import P, D
+from .curvePoint_operation import is_on_curve
+from .parameters import P, D
 
-from field_arithmetic import (
+from .field_arithmetic import (
     is_integer,
     field_add,
     field_sub,
@@ -15,7 +15,14 @@ from field_arithmetic import (
 '''ENCODAGE D'UN POINT (X , Y) EN 32 OCTETS'''
 
 def encode_point(point):
+    if not isinstance(point, tuple):
+        raise TypeError("Le point doit être un tuple.")
 
+    if len(point) != 2:
+        raise ValueError("Le point doit contenir deux coordonnées.")
+
+    if not is_on_curve(point):
+        raise ValueError("Le point doit appartenir à la courbe Ed25519.")
     if not is_on_curve(point):
         raise ValueError("Le point doit appartenir a la courbe Ed25519.")
 
@@ -104,10 +111,9 @@ def recover_point(y, x_bit):
 '''DECODAGE D'UN POINT ENCODE , CONVERTIR LES 32 OCTETS EN UN POINT (X , Y)'''
 
 def decode_point(encoded):
-  
     if not isinstance(encoded, (bytes, bytearray)):
-        raise TypeError("L'encodage doit etre une suite d'octets.")
-
+            raise TypeError("L'encodage doit etre une suite d'octets.")
+    
     if len(encoded) != 32:
         raise ValueError("L'encodage doit contenir exactement 32 octets.")
 

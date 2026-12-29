@@ -39,7 +39,12 @@ def mesurer(bloc):
             raise RuntimeError("le bloc devrait etre valide")
     return statistics.median(durees)
 
-
+# Affiche l'en-tête du tableau avec 5 colonnes :
+    # - schema        : l'algorithme testé (ECDSA ou EdDSA)
+    # - transactions  : nombre de transactions dans le bloc
+    # - temps (s)     : temps total médian de validation du bloc en secondes
+    # - ms / tx       : temps moyen pour valider 1 transaction en millisecondes
+    # - tx / s        : débit (nombre de transactions validées par seconde)
 def main():
     print(f"{'schema':8}{'transactions':>14}{'temps (s)':>12}{'ms / tx':>10}{'tx / s':>10}")
     for scheme in ("ECDSA", "EdDSA"):

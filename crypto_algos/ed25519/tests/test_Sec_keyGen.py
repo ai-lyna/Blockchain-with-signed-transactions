@@ -10,7 +10,7 @@ import pytest
 from ed25519 import key_generation as kg
 from ed25519.key_generation import generate_keypair, generate_seed, clamp_scalar
 from ed25519.parameters import L
-from ed25519.enoding_decoding import decode_point
+from ed25519.encoding_decoding import decode_point
 from ed25519.curvePoint_operation import is_in_prime_subgroup, is_small_order
 
 N = 2000

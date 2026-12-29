@@ -1,5 +1,5 @@
 from ed25519.parameters import POINT_BASE, NEUTRE, P ,D
-from ed25519.enoding_decoding import encode_point, decode_point,recover_x,recover_point
+from ed25519.encoding_decoding import encode_point, decode_point,recover_x,recover_point
 from ed25519.field_arithmetic import field_mul,field_sub, field_add, field_inv_euclid
 from ed25519.curvePoint_operation import is_on_curve
 import pytest

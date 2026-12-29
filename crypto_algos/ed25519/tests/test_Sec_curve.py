@@ -6,7 +6,7 @@ import pytest
 
 from ed25519.parameters import P, L, POINT_BASE, NEUTRE, SQRT_M1
 from ed25519 import curvePoint_operation as cp
-from ed25519.enoding_decoding import decode_point
+from ed25519.encoding_decoding import decode_point
 from ed25519.curvePoint_operation import (
     is_on_curve, point_add, point_sub, point_negate, point_scalar_mult,
     point_mul_cofactor, is_small_order, is_in_prime_subgroup, is_neutral,

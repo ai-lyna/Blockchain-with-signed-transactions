@@ -4,7 +4,7 @@ import os
 
 from ed25519.signing import sign_message
 from ed25519.key_generation import generate_keypair
-from ed25519.enoding_decoding import decode_point
+from ed25519.encoding_decoding import decode_point
 from ed25519.parameters import L
 from ed25519.curvePoint_operation import is_on_curve
 

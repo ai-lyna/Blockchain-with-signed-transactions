@@ -1,7 +1,7 @@
 from . import key_generation
 from .curvePoint_operation import point_scalar_mult
 from .parameters import *
-from .enoding_decoding import encode_point
+from .encoding_decoding import encode_point
 
 
 

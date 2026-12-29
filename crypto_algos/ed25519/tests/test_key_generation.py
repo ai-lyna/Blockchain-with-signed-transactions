@@ -1,5 +1,5 @@
 from ed25519.key_generation import generate_keypair, clamp_scalar, sha512, generate_seed
-from ed25519.enoding_decoding import decode_point, encode_point
+from ed25519.encoding_decoding import decode_point, encode_point
 from ed25519.parameters import POINT_BASE, NEUTRE, L
 from ed25519.curvePoint_operation import (
     point_scalar_mult, is_on_curve, is_small_order, is_in_prime_subgroup

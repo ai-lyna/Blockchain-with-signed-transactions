@@ -15,7 +15,7 @@ from ed25519 import eddsa_lib as lib
 from ed25519 import key_generation, signing, verification
 from ed25519.curvePoint_operation import point_scalar_mult
 from ed25519.parameters import POINT_BASE, L
-from ed25519.enoding_decoding import encode_point
+from ed25519.encoding_decoding import encode_point
 
 
 # =====================================================================

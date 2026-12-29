@@ -6,7 +6,7 @@ from ed25519.verification import verify
 from ed25519.signing import sign_message
 from ed25519.key_generation import generate_keypair, clamp_scalar
 from ed25519.parameters import L, P, NEUTRE, POINT_BASE
-from ed25519.enoding_decoding import encode_point, decode_point
+from ed25519.encoding_decoding import encode_point, decode_point
 from ed25519.curvePoint_operation import point_scalar_mult, point_add
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
         Ed25519PrivateKey, Ed25519PublicKey)

@@ -1,7 +1,7 @@
 import pytest
 
 from ed25519.parameters import L
-from ed25519.enoding_decoding import decode_point
+from ed25519.encoding_decoding import decode_point
 from ed25519.curvePoint_operation import point_scalar_mult
 
 

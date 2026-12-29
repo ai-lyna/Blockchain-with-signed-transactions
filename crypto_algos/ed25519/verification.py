@@ -2,7 +2,7 @@ from . import key_generation
 from .curvePoint_operation import is_on_curve, point_scalar_mult, point_add ,point_mul_cofactor, is_in_prime_subgroup, is_small_order
 from .parameters import POINT_BASE, L
 
-from .enoding_decoding import decode_point
+from .encoding_decoding import decode_point
 
 def verify(public_key,message,signature):
     """Fonction de verification d'une signature avec la cle publique et le message."""
