@@ -1,2 +1,4 @@
 cryptography>=40
 pytest>=7
+ecdsa>=0.19
+matplotlib>=3.4

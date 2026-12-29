@@ -93,6 +93,14 @@ python -m pytest crypto_algos/ECDSA
 | Nonce bias | `python crypto_algos/ed25519/scenario_attack_simuler/nonce_Bias_attack.py` |
 | Timing side channel | `python crypto_algos/ed25519/scenario_attack_simuler/timing_attack.py` |
 
+## Security analysis: simulated attacks on ECDSA
+
+| Attack | Command |
+|---|---|
+| Nonce reuse (recovers the private key, then forges a signature) | `python crypto_algos/ECDSA/attaque_nonce.py` |
+| Signature malleability and the low-s countermeasure | `python -m pytest crypto_algos/ECDSA/tests/test_low_s.py -v` |
+
+The nonce-reuse script runs two scenarios: with a repeated nonce the private key is recovered, and with the deterministic nonce of RFC 6979 the attack fails.
 ## Performance evaluation
 
 Block validation throughput with each scheme:
@@ -106,3 +114,9 @@ EdDSA key generation, signing and verification times, compared with the referenc
 ```bash
 python -m pytest crypto_algos/ed25519/tests/test_edDSA.py -k performance -s
 ```
+ECDSA key generation, signing and verification times, compared with the reference library `python-ecdsa` (also checks that both implementations give identical keys and signatures):
+
+```
+python crypto_algos/ECDSA/compar_ecdsa.py
+```
+
