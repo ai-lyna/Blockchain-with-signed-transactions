@@ -5,8 +5,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-import signature_ecdsa as scratch
-import ecdsa_lib
+from crypto_algos.ECDSA import signature_ecdsa as scratch
+from crypto_algos.ECDSA import ecdsa_lib
 
 # ==================================================
 # 1. COMPARAISON DE COMPATIBILITE

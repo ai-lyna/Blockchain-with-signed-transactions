@@ -97,7 +97,7 @@ python -m pytest crypto_algos/ECDSA
 
 | Attack | Command |
 |---|---|
-| Nonce reuse (recovers the private key, then forges a signature) | `python crypto_algos/ECDSA/attaque_nonce.py` |
+| Nonce reuse (recovers the private key, then forges a signature) | `python -m crypto_algos.ECDSA.attaque_nonce` |
 | Signature malleability and the low-s countermeasure | `python -m pytest crypto_algos/ECDSA/tests/test_low_s.py -v` |
 
 The nonce-reuse script runs two scenarios: with a repeated nonce the private key is recovered, and with the deterministic nonce of RFC 6979 the attack fails.
@@ -112,11 +112,12 @@ python -m blockchain.performance
 EdDSA key generation, signing and verification times, compared with the reference library:
 
 ```bash
-python -m pytest crypto_algos/ed25519/tests/test_edDSA.py -k performance -s
+python -m crypto_algos.ed25519.compare_scratch_lib
 ```
 ECDSA key generation, signing and verification times, compared with the reference library `python-ecdsa` (also checks that both implementations give identical keys and signatures):
 
 ```
-python crypto_algos/ECDSA/compar_ecdsa.py
+python -m crypto_algos.ECDSA.compar_ecdsa
+
 ```
 
